@@ -59,9 +59,11 @@ export default function MobileNav({
 
   return (
     <div className="md:hidden">
-      {/* Backdrop - tap outside the panel to close */}
+      {/* Backdrop - tap outside the panel to close.
+          Anchored to the header's bottom edge (top-full) so it never overlaps
+          the header, whatever the header's height. */}
       <div
-        className="fixed inset-0 top-16 z-30 bg-black/30"
+        className="absolute inset-x-0 top-full z-30 h-dvh bg-black/30"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -69,7 +71,7 @@ export default function MobileNav({
       <nav
         id={id}
         aria-label="Main menu"
-        className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[#EBE6DD] bg-[#FAF7F2] px-4 pb-6 pt-2 shadow-lg"
+        className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-b border-[#EBE6DD] bg-[#FAF7F2] px-4 pb-6 pt-3 shadow-lg"
       >
         <ul className="flex flex-col gap-1">
           {NAV_LINKS.map((link) => (

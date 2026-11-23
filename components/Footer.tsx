@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { formatClockTime, getMelbourneDateParts } from "@/lib/date-time";
 import Skeleton from "@/components/Skeleton";
+import logo from "@/assets/img/logo/logo.jpg";
 
 interface OperatingHour {
   day_of_week: number;
@@ -72,7 +74,12 @@ export default function Footer() {
     <footer className="bg-[#1C1917] px-4 py-10 text-[#E7E2DA] sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-base font-extrabold text-white">
+          <Image
+            src={logo}
+            alt="Mickleham Kebab, Burgers, Grill"
+            className="h-20 w-auto rounded-lg"
+          />
+          <p className="mt-4 text-base font-extrabold text-white">
             Mickleham Kebab &amp; Grill
           </p>
           <p className="mt-2 text-sm">2/9-33 Errol Bvd, Mickleham, VIC 3064</p>
